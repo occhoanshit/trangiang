@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>🎀 Pink Bunny Garden</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Quicksand',sans-serif}
+
+body{
+  background:radial-gradient(circle at top,#ffe6f0,#fffafc);
+  color:#6b4c4c;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND EFFECTS */
+.flower,.star{
+  position:fixed;
+  top:-10%;
+  animation:fall linear infinite;
+  opacity:0.7;
+  pointer-events:none;
+}
+.star{color:#fff3b0;text-shadow:0 0 8px #fff}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+/* RIBBON */
+.ribbon{
+  position:relative;
+  width:260px;
+  height:60px;
+  background:#f8b7cc;
+  border-radius:30px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:30px;
+  cursor:pointer;
+  transition:0.6s;
+}
+.ribbon::before,.ribbon::after{
+  content:'';
+  position:absolute;
+  width:40px;height:40px;
+  background:#f497b6;
+  border-radius:50%;
+  top:10px;
+}
+.ribbon::before{left:-20px}
+.ribbon::after{right:-20px}
+
+.ribbon span{font-weight:600;color:white}
+.ribbon.open{opacity:0;transform:scale(0.5)}
+
+/* TITLE */
+.hero h1{font-size:2.2rem;margin-bottom:10px}
+.hero p{max-width:420px;font-size:1.1rem}
+
+/* BUNNY */
+.bunny{
+  margin:30px 0;
+  width:150px;height:150px;
+  background:#fff;
+  border-radius:50%;
+  position:relative;
+  animation:float 4s ease-in-out infinite;
+  box-shadow:0 0 25px rgba(248,183,204,0.8);
+}
+.ear{
+  width:38px;height:85px;
+  background:#fff;border-radius:20px;
+  position:absolute;top:-60px;
+}
+.ear.left{left:22px;transform:rotate(-10deg)}
+.ear.right{right:22px;transform:rotate(10deg)}
+.eye{
+  width:10px;height:10px;background:#6b4c4c;
+  border-radius:50%;position:absolute;top:62px;
+}
+.eye.left{left:45px}
+.eye.right{right:45px}
+.nose{
+  width:10px;height:8px;background:#f497b6;
+  border-radius:50%;position:absolute;
+  top:82px;left:50%;transform:translateX(-50%);
+}
+
+/* PHOTO + SLEEP BUNNY */
+.photo-wrap{position:relative;margin-top:25px}
+.photo{
+  width:210px;height:210px;
+  border-radius:50%;
+  border:7px solid #f8cdda;
+  overflow:hidden;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+.sleep-bunny{
+  position:absolute;
+  right:-110px;bottom:15px;
+  width:120px;height:70px;
+  background:#fff;
+  border-radius:60px;
+  animation:breathe 3s ease-in-out infinite;
+}
+.sleep-ear{
+  width:22px;height:45px;
+  background:#fff;border-radius:20px;
+  position:absolute;top:-35px;
+}
+.sleep-ear.left{left:25px;transform:rotate(-15deg)}
+.sleep-ear.right{left:55px;transform:rotate(15deg)}
+.sleep-eye{
+  position:absolute;top:35px;
+  width:18px;height:8px;
+  border-bottom:3px solid #6b4c4c;
+  border-radius:50%;
+}
+.sleep-eye.left{left:30px}
+.sleep-eye.right{left:65px}
+.zzz{
+  position:absolute;right:-25px;top:-20px;
+  animation:zzz 2.5s infinite;
+}
+
+/* MESSAGE */
+.message{
+  margin-top:30px;
+  background:rgba(255,255,255,0.9);
+  padding:20px;
+  border-radius:20px;
+  max-width:420px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* MUSIC */
+.music-btn{
+  position:fixed;bottom:20px;right:20px;
+  width:55px;height:55px;
+  border-radius:50%;
+  border:none;background:#f8cdda;
+  font-size:20px;cursor:pointer;
+  box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* ANIMATIONS */
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes breathe{50%{transform:scale(1.04)}}
+@keyframes zzz{
+  0%{opacity:0;transform:translateY(0)}
+  50%{opacity:0.6}
+  100%{opacity:0;transform:translateY(-15px)}
+}
+
+@media(max-width:600px){
+  .hero h1{font-size:1.9rem}
+  .sleep-bunny{right:-80px}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<20;i++){
+ let f=document.createElement("div");
+ f.className="flower";
+ f.innerHTML="🌸";
+ f.style.left=Math.random()*100+"vw";
+ f.style.animationDuration=6+Math.random()*6+"s";
+ document.body.appendChild(f);
+
+ let s=document.createElement("div");
+ s.className="star";
+ s.innerHTML="⭐";
+ s.style.left=Math.random()*100+"vw";
+ s.style.animationDuration=8+Math.random()*6+"s";
+ document.body.appendChild(s);
+}
+</script>
+
+<div class="hero">
+  <div class="ribbon" onclick="openGift(this)">
+    <span>🎀 Nhấn để mở món quà</span>
+  </div>
+
+  <h1>🐰 Một món quà nhỏ</h1>
+  <p>Mong rằng nơi này sẽ mang lại cho cậu một chút bình yên ✨</p>
+
+  <div class="bunny">
+    <div class="ear left"></div>
+    <div class="ear right"></div>
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="nose"></div>
+  </div>
+
+  <div class="photo-wrap">
+    <div class="photo"><img src="gift.jpg"></div>
+    <div class="sleep-bunny">
+      <div class="sleep-ear left"></div>
+      <div class="sleep-ear right"></div>
+      <div class="sleep-eye left"></div>
+      <div class="sleep-eye right"></div>
+      <div class="zzz">Zzz</div>
+    </div>
+  </div>
+
+  <div class="message">
+    🌸 Khi mệt mỏi, hãy nhớ rằng  
+    cậu luôn xứng đáng được nghỉ ngơi và yêu thương 🐰💗
+  </div>
+</div>
+
+<audio id="music" loop>
+ <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c7f5fa9c3.mp3">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<script>
+let playing=false;
+function toggleMusic(){
+ const m=document.getElementById("music");
+ playing?m.pause():m.play();
+ playing=!playing;
+}
+function openGift(el){
+ el.classList.add("open");
+ document.getElementById("music").play();
+ playing=true;
+}
+</script>
+
+</body>
+</html>
